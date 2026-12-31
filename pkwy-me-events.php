@@ -3,7 +3,7 @@
  * Plugin Name: Parkway ME Events
  * Description: Add-ons for Modern Events Calendar (Lite and Pro). Event Schema module: corrects the event markup Google reads, and lists upcoming events with missing details.
  * Plugin URI: https://github.com/pkwydigital/pkwy-me-events
- * Version: 1.1.0
+ * Version: 1.1.1
  * Update URI: https://github.com/pkwydigital/pkwy-me-events
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PKWY_ME_EVENTS_VERSION', '1.1.0' );
+define( 'PKWY_ME_EVENTS_VERSION', '1.1.1' );
 define( 'PKWY_ME_EVENTS_SLUG', 'pkwy-me-events' );
 define( 'PKWY_ME_EVENTS_BASENAME', plugin_basename( __FILE__ ) );
 define( 'PKWY_ME_EVENTS_UPDATE_REPO', 'pkwydigital/pkwy-me-events' );

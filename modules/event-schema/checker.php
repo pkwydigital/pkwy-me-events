@@ -53,7 +53,11 @@ function pkwy_me_events_checker_page() {
         return array( empty( $a['required'] ), $a['date'] ) <=> array( empty( $b['required'] ), $b['date'] );
     } );
 
-    echo '<div class="wrap"><h1>Google Check</h1><p>';
+    echo '<div class="wrap"><h1 class="wp-heading-inline">Google Check</h1>';
+    if ( current_user_can( 'manage_options' ) ) {
+        echo ' <a href="' . esc_url( admin_url( 'options-general.php?page=pkwy-me-events' ) ) . '" class="page-title-action">Settings</a>';
+    }
+    echo '<hr class="wp-header-end"><p>';
     printf(
         '%d upcoming events. %d have details to add. %d are left out because they are online only or a closure.',
         (int) $result['total'],

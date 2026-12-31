@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The Google Check and Settings screens link to each other.
+
 ## 1.1.0
 
 - The plugin updates itself. Sites check this repository's latest release about every 12 hours and install a newer version automatically.

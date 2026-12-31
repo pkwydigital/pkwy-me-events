@@ -77,7 +77,12 @@ function pkwy_me_events_settings_page() {
     }
     $values  = pkwy_me_events_settings();
     $section = '';
-    echo '<div class="wrap"><h1>Parkway ME Events</h1>';
+    echo '<div class="wrap"><h1 class="wp-heading-inline">Parkway ME Events</h1>';
+    // The Google Check page hangs on MEC's menu, so it exists only with MEC.
+    if ( class_exists( 'MEC' ) && function_exists( 'pkwy_me_events_checker_page' ) ) {
+        echo ' <a href="' . esc_url( admin_url( 'admin.php?page=pkwy-event-check' ) ) . '" class="page-title-action">Google Check</a>';
+    }
+    echo '<hr class="wp-header-end">';
     if ( ! class_exists( 'MEC' ) ) {
         echo '<div class="notice notice-warning inline"><p>Modern Events Calendar is not active, so this plugin is doing nothing.</p></div>';
     }
