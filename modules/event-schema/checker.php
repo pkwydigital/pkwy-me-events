@@ -1,6 +1,6 @@
 <?php
 /**
- * Events > Google Check: upcoming events with details still missing.
+ * M.E. Calendar > Google Check: upcoming events with details still missing.
  * Uses the same rules as the live output, so it only lists what the plugin
  * could not fill in by itself.
  */
@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'admin_menu', function () {
-    add_submenu_page( 'edit.php?post_type=mec-events', 'Google Check', 'Google Check', 'edit_others_posts', 'pkwy-event-check', 'pkwy_me_events_checker_page' );
+    // MEC removes the post type's own menu, and with it any page added there.
+    add_submenu_page( 'mec-intro', 'Google Check', 'Google Check', 'edit_others_posts', 'pkwy-event-check', 'pkwy_me_events_checker_page' );
 }, 99 );
 
 function pkwy_me_events_check_all() {
