@@ -14,14 +14,15 @@ class Pkwy_Event_Schema_Rules {
 
     /**
      * @param array $e        Decoded Event markup from the calendar plugin.
-     * @param array $x        Extra facts: ticket_url, is_free, fallback_image.
+     * @param array $x        Extra facts: ticket_url, is_free, fallback_image, performers.
      * @param array $settings Plugin settings.
+     * @param bool  $check_excluded False when the caller has already decided.
      * @return array|null Corrected markup, or null when it should not be published.
      */
-    public static function correct( array $e, array $x, array $settings ) {
+    public static function correct( array $e, array $x, array $settings, $check_excluded = true ) {
         $e['name'] = self::text( $e['name'] ?? '' );
 
-        if ( self::excluded( $e, $settings ) ) {
+        if ( $check_excluded && self::excluded( $e, $settings ) ) {
             return null;
         }
 
@@ -45,6 +46,7 @@ class Pkwy_Event_Schema_Rules {
         $e = self::location( $e, $settings );
         $e = self::organizer( $e, $settings );
         $e = self::offers( $e, $x );
+        $e = self::performer( $e, $x );
 
         return $e;
     }
@@ -171,6 +173,37 @@ class Pkwy_Event_Schema_Rules {
             }
         }
         $e['organizer'] = array_filter( $host );
+        return $e;
+    }
+
+    /**
+     * MEC's own speakers win; otherwise the names from the site's field.
+     * Names are never taken from the event title.
+     */
+    private static function performer( array $e, array $x ) {
+        $given = isset( $e['performer'] ) && is_array( $e['performer'] ) ? $e['performer'] : array();
+        $given = isset( $given['name'] ) || isset( $given['@type'] ) ? array( $given ) : $given;
+        unset( $e['performer'] );
+
+        $custom = array();
+        foreach ( (array) ( $x['performers'] ?? array() ) as $name ) {
+            $custom[] = array( '@type' => 'Person', 'name' => $name );
+        }
+
+        foreach ( array( $given, $custom ) as $list ) {
+            $people = array();
+            foreach ( $list as $person ) {
+                $name = is_array( $person ) ? self::text( $person['name'] ?? '' ) : '';
+                if ( '' !== $name && ! isset( $people[ self::key( $name ) ] ) ) {
+                    // MEC sends image and sameAs even when they are blank.
+                    $people[ self::key( $name ) ] = array_filter( array_merge( $person, array( 'name' => $name ) ) );
+                }
+            }
+            if ( $people ) {
+                $e['performer'] = array_values( $people );
+                break;
+            }
+        }
         return $e;
     }
 

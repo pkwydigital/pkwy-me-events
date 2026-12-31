@@ -6,5 +6,6 @@ return array(
  'home_venues'=>"The Example School",
  'default_image'=>'https://example.org/default.jpg',
  'cat_image_key'=>'term_image','free_key'=>'ticket_status','free_value'=>'free',
+ 'performer_key'=>'artists','performer_name_key'=>'name',
  'online_names'=>"Online\nVirtual\nZoom",'closed_phrases'=>"Closed\nOffice closed\nNo classes",
 );

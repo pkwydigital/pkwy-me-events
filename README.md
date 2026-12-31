@@ -8,6 +8,12 @@ Add-ons for Modern Events Calendar (Lite and Pro), by Parkway Digital.
 - **M.E. Calendar > Google Check** lists upcoming events with missing details.
 - Site values are entered at **Settings > Parkway ME Events**.
 
+- **Performers** come from the calendar's speakers, or from a repeating custom field named in the settings.
+
+## Extending
+
+Themes and other plugins can replace functions and use hooks: see [EXTENDING.md](EXTENDING.md).
+
 ## Updates
 
 Sites install new releases of this repository automatically, normally within a day. Each release carries `pkwy-me-events.zip` and its signature, `pkwy-me-events.zip.sig`; an update that is unsigned, altered or not this plugin is refused.

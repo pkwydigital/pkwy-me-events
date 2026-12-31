@@ -78,8 +78,7 @@ class Pkwy_Event_Schema_Output {
 
             $markup['description'] = pkwy_me_events_strip_shortcodes( (string) ( $markup['description'] ?? '' ) );
 
-            $markup = Pkwy_Event_Schema_Rules::correct( $markup, pkwy_me_events_facts( $id, $timestamp ), pkwy_me_events_settings() );
-            $markup = apply_filters( 'pkwy_me_events_schema', $markup, $id );
+            $markup = pkwy_me_events_correct( $markup, $id, $timestamp );
             if ( ! $markup ) {
                 return '';
             }

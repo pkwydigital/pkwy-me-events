@@ -1,7 +1,10 @@
 # Changelog
 
-## 1.1.1
+## 1.2.0
 
+- Themes and other plugins can change this plugin: nearly every function can be replaced, and there are hooks throughout. See `EXTENDING.md`.
+- Everything except the updater now loads after the theme's `functions.php`.
+- Performers: the speakers entered in Modern Events Calendar are cleaned up for Google. A site without them can name its own performer list field in the settings. Names are never guessed.
 - The Google Check and Settings screens link to each other.
 
 ## 1.1.0

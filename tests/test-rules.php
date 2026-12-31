@@ -36,4 +36,15 @@ t('unknown venue not guessed',isset($fix(['location'=>['name'=>'Elsewhere','addr
 t('no location',isset($fix(['location'=>['name'=>'','address'=>'']])['location']),false);
 t('no settings safe',$fix([],[],array_fill_keys(array_keys($S),''))['name'],'Show');
 t('problems',$R::problems($fix(['location'=>['name'=>'','address'=>'']])),['required'=>['Location'],'recommended'=>['Photo','Price (enter 0 if free)','Organizer']]);
+$P=fn($p,$x=[])=>$fix($p===null?[]:['performer'=>$p],['performers'=>$x])['performer']??null; $pp=fn($n)=>['@type'=>'Person','name'=>$n];
+t('no performer',$P(null),null);
+t('speaker, blanks dropped',$P([['@type'=>'Person','name'=>'Ann &amp; Co','image'=>'','sameAs'=>'']]),[$pp('Ann & Co')]);
+t('speaker photo and link kept',$P([$pp('Ann')+['image'=>'a.jpg','sameAs'=>'https://f/a']]),[$pp('Ann')+['image'=>'a.jpg','sameAs'=>'https://f/a']]);
+t('group speaker',$P([['@type'=>'PerformingGroup','name'=>'Trio','image'=>'']]),[['@type'=>'PerformingGroup','name'=>'Trio']]);
+t('single speaker not in a list',$P($pp('Ann')),[$pp('Ann')]);
+t('custom only',$P(null,['Bea',' Cy ']),[$pp('Bea'),$pp('Cy')]);
+t('speakers win',$P([$pp('Ann')],['Bea']),[$pp('Ann')]);
+t('nameless speaker falls back',$P([$pp('')],['Bea']),[$pp('Bea')]);
+t('blank rows and repeats',$P(null,['','Bea','BEA','  ']),[$pp('Bea')]);
+t('only blank rows',$P(null,['',' ']),null);
 echo "$n checks, $bad failed\n"; exit($bad?1:0);
