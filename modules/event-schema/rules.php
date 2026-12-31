@@ -80,6 +80,9 @@ class Pkwy_Event_Schema_Rules {
             return true;
         }
         $title = self::key( $e['name'] ?? '' );
+        if ( 0 === strpos( $title, 'closed caption' ) ) {
+            return false; // A captioned event, not a closure.
+        }
         foreach ( self::lines( $settings['closed_phrases'] ?? '' ) as $phrase ) {
             // Whole words only: "Closed" must not match "Closedown Party".
             if ( $title === $phrase || 0 === strpos( $title, $phrase . ' ' ) ) {

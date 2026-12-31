@@ -25,6 +25,8 @@ t('moved online',$fix(['eventStatus'=>'https://schema.org/EventMovedOnline']),nu
 t('closed',$fix(['name'=>'CLOSED FOR HOLIDAY BREAK']),null);
 t('closed exact',$fix(['name'=>'Closed']),null);
 t('closedown kept',$fix(['name'=>'Closedown Party'])['name'],'Closedown Party');
+t('closed captioned kept',$fix(['name'=>'Closed Captioned Movie Night'])['name']??null,'Closed Captioned Movie Night');
+t('closed-captioned kept',$fix(['name'=>'Closed-Captioned Matinee'])['name']??null,'Closed-Captioned Matinee');
 t('mid-title kept',$fix(['name'=>'Behind Closed Doors'])['name'],'Behind Closed Doors');
 t('cancelled kept',$fix(['eventStatus'=>'https://schema.org/EventCancelled'])['eventStatus'],'https://schema.org/EventCancelled');
 t('home address',$fix(['location'=>['name'=>'The Example School','address'=>'']])['location']['address']['postalCode'],'10001');
